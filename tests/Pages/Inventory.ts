@@ -11,18 +11,20 @@ export class Inventory {
     readonly labsPrice: Locator;
     readonly labsTitle: Locator;
     readonly orderSelect: Locator;
+    readonly cartButton: Locator;
 
     constructor(page: Page) {
         this.page = page;
         this.title = page.getByText('Products');
         this.bikeLightAddButton = page.getByRole('button', { name: 'ADD TO CART' }).nth(1);
         this.labsAddButton = page.getByRole('button', { name: 'ADD TO CART' }).nth(4);
-        this.logoToCartButton = page.locator('#shopping_cart_container').getByRole('link');
+        this.logoToCartButton = page.locator('[data-test="shopping-cart-link"]');
         this.bikelightPrice = page.getByText('$9.99');
         this.bikelightTitle = page.getByRole('link', { name: 'Sauce Labs Bike Light' });
         this.labsPrice = page.getByText('$7.99');
         this.labsTitle = page.getByRole('link', { name: 'Sauce Labs Onesie' });
         this.orderSelect = page.getByRole('combobox');
+        this.cartButton = page.locator('[data-test="shopping-cart-link"]');
     }
     
     async addBikeLightToCart() {
