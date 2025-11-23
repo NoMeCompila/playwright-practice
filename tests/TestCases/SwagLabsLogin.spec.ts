@@ -11,9 +11,8 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('HPF-001 - Login Exitoso', async ({ page }) => {
-
   await test.step('Dado que me encuentro en la página de Login de Swaglabs', async () => {
-    await page.goto('https://www.saucedemo.com/v1/index.html');
+    await page.goto('https://www.saucedemo.com/');
     await expect(page).toHaveTitle("Swag Labs");
   });
 
@@ -29,14 +28,14 @@ test('HPF-001 - Login Exitoso', async ({ page }) => {
   });
 
   await test.step('Entonces verifico Ingreso al Hompage de Swaglabs', async () => {
-    await page.waitForURL('https://www.saucedemo.com/v1/inventory.html');
+    await page.waitForURL('https://www.saucedemo.com/inventory.html');
     await expect(inventoryPage.title).toContainText('Products');
   });
 });
 
 test('UPF-002 - Usuario bloqueado', async ({ page }) => {
   await test.step('Dado que me encuentro en la página de Login de Swaglabs', async () => {
-    await page.goto('https://www.saucedemo.com/v1/index.html');
+    await page.goto('https://www.saucedemo.com/');
     await expect(page).toHaveTitle("Swag Labs");
   });
 
@@ -57,9 +56,8 @@ test('UPF-002 - Usuario bloqueado', async ({ page }) => {
 });
 
 test('HPF-003 - Login Usuario con problemas ', async ({ page }) => {
-
   await test.step('Dado que me encuentro en la página de Login de Swaglabs', async () => {
-    await page.goto('https://www.saucedemo.com/v1/index.html');
+    await page.goto('https://www.saucedemo.com');
     await expect(page).toHaveTitle("Swag Labs");
   });
 
@@ -75,14 +73,14 @@ test('HPF-003 - Login Usuario con problemas ', async ({ page }) => {
   });
 
   await test.step('Entonces verifico Ingreso al Hompage de Swaglabs', async () => {
-    await page.waitForURL('https://www.saucedemo.com/v1/inventory.html');
+    await page.waitForURL('https://www.saucedemo.com/inventory.html');
     await expect(inventoryPage.title).toContainText('Products');
   });
 });
 
 test('UPF-004 - Invalid Login', async ({ page }) => {
   await test.step('Dado que me encuentro en la página de Login de Swaglabs', async () => {
-    await page.goto('https://www.saucedemo.com/v1/index.html');
+    await page.goto('https://www.saucedemo.com');
     await expect(page).toHaveTitle("Swag Labs");
   });
 
@@ -98,7 +96,7 @@ test('UPF-004 - Invalid Login', async ({ page }) => {
 
 test('UPF-005 - Invalid Login', async ({ page }) => {
   await test.step('Dado que me encuentro en la página de Login de Swaglabs', async () => {
-    await page.goto('https://www.saucedemo.com/v1/index.html');
+    await page.goto('https://www.saucedemo.com');
     await expect(page).toHaveTitle("Swag Labs");
   });
 
@@ -117,7 +115,7 @@ test('UPF-005 - Invalid Login', async ({ page }) => {
 
 test('UPF-006 - Invalid Login', async ({ page }) => {
   await test.step('Dado que me encuentro en la página de Login de Swaglabs', async () => {
-    await page.goto('https://www.saucedemo.com/v1/index.html');
+    await page.goto('https://www.saucedemo.com');
     await expect(page).toHaveTitle("Swag Labs");
   });
 
@@ -134,5 +132,45 @@ test('UPF-006 - Invalid Login', async ({ page }) => {
 
   await test.step('Entonces usuario recibe mensaje "Epic sadface: Username and password do not match any user in this service"', async () => {
     await expect(loginPage.errorMsg).toContainText('Epic sadface: Username and password do not match any user in this service');
+  });
+});
+
+test('UPF-007 - Login Usuario válido sin contraseña', async ({ page }) => {
+  await test.step('Dado que me encuentro en la pagina de Login de Swaglabs', async () => {
+    await page.goto('https://www.saucedemo.com');
+    await expect(page).toHaveTitle("Swag Labs");
+  });
+  
+  await test.step('Cuando ingreso usuario: standard_user sin contaseña', async () => {
+    expect(loginPage.usernameTxt).toBeVisible();
+    await loginPage.fillUsername('standard_user');
+    expect(loginPage.usernameTxt).toHaveValue('standard_user');
+    expect(loginPage.passwordTxt).toBeVisible();
+    expect(loginPage.loginBtn).toBeVisible();
+    await loginPage.clickLogin();
+  });
+
+  await test.step('"Entonces se debe mostrar el mensaje: "Epic sadface: Password is required"', async () => {
+    await expect(loginPage.errorMsg).toContainText('Epic sadface: Password is required');
+  });
+});
+
+
+test('UPF-008 - Login sin Usuario password válida', async ({ page }) => {
+  await test.step('Dado que me encuentro en la pagina de Login de Swaglabs', async () => {
+    await page.goto('https://www.saucedemo.com');
+    await expect(page).toHaveTitle("Swag Labs");
+  });
+  
+  await test.step('Cuando no ingreso usuario pero con contraseña: secret_sauce ', async () => {
+    expect(loginPage.passwordTxt).toBeVisible();
+    await loginPage.fillPassword('secret_sauce');
+    expect(loginPage.passwordTxt).toHaveValue('secret_sauce');
+    expect(loginPage.loginBtn).toBeVisible();
+    await loginPage.clickLogin();
+  });
+
+  await test.step('"Entonces se debe mostrar el mensaje: "Epic sadface: Username and password do not match any user in this service"', async () => {
+    await expect(loginPage.errorMsg).toContainText('Epic sadface: Username is required');
   });
 });
