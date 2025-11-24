@@ -10,7 +10,7 @@ test.beforeEach(async ({ page }) => {
   inventoryPage = new Inventory(page);
 });
 
-test('HPF-001 - Login Exitoso', async ({ page }) => {
+test('TC-001 - Login Exitoso', async ({ page }) => {
   await test.step('Dado que me encuentro en la página de Login de Swaglabs', async () => {
     await page.goto('https://www.saucedemo.com/');
     await expect(page).toHaveTitle("Swag Labs");
@@ -33,7 +33,7 @@ test('HPF-001 - Login Exitoso', async ({ page }) => {
   });
 });
 
-test('UPF-002 - Usuario bloqueado', async ({ page }) => {
+test('TC-002 - Usuario bloqueado', async ({ page }) => {
   await test.step('Dado que me encuentro en la página de Login de Swaglabs', async () => {
     await page.goto('https://www.saucedemo.com/');
     await expect(page).toHaveTitle("Swag Labs");
@@ -55,7 +55,7 @@ test('UPF-002 - Usuario bloqueado', async ({ page }) => {
   });
 });
 
-test('HPF-003 - Login Usuario con problemas ', async ({ page }) => {
+test('TC-003 - Login Usuario con problemas ', async ({ page }) => {
   await test.step('Dado que me encuentro en la página de Login de Swaglabs', async () => {
     await page.goto('https://www.saucedemo.com');
     await expect(page).toHaveTitle("Swag Labs");
@@ -78,7 +78,7 @@ test('HPF-003 - Login Usuario con problemas ', async ({ page }) => {
   });
 });
 
-test('UPF-004 - Invalid Login', async ({ page }) => {
+test('TC-004 - Invalid Login', async ({ page }) => {
   await test.step('Dado que me encuentro en la página de Login de Swaglabs', async () => {
     await page.goto('https://www.saucedemo.com');
     await expect(page).toHaveTitle("Swag Labs");
@@ -94,7 +94,7 @@ test('UPF-004 - Invalid Login', async ({ page }) => {
   });
 });
 
-test('UPF-005 - Invalid Login', async ({ page }) => {
+test('TC-005 - Invalid Login', async ({ page }) => {
   await test.step('Dado que me encuentro en la página de Login de Swaglabs', async () => {
     await page.goto('https://www.saucedemo.com');
     await expect(page).toHaveTitle("Swag Labs");
@@ -113,7 +113,7 @@ test('UPF-005 - Invalid Login', async ({ page }) => {
   });
 });
 
-test('UPF-006 - Invalid Login', async ({ page }) => {
+test('TC-006 - Invalid Login', async ({ page }) => {
   await test.step('Dado que me encuentro en la página de Login de Swaglabs', async () => {
     await page.goto('https://www.saucedemo.com');
     await expect(page).toHaveTitle("Swag Labs");
@@ -135,7 +135,7 @@ test('UPF-006 - Invalid Login', async ({ page }) => {
   });
 });
 
-test('UPF-007 - Login Usuario válido sin contraseña', async ({ page }) => {
+test('TC-007 - Login Usuario válido sin contraseña', async ({ page }) => {
   await test.step('Dado que me encuentro en la pagina de Login de Swaglabs', async () => {
     await page.goto('https://www.saucedemo.com');
     await expect(page).toHaveTitle("Swag Labs");
@@ -156,7 +156,7 @@ test('UPF-007 - Login Usuario válido sin contraseña', async ({ page }) => {
 });
 
 
-test('UPF-008 - Login sin Usuario password válida', async ({ page }) => {
+test('TC-008 - Login sin Usuario password válida', async ({ page }) => {
   await test.step('Dado que me encuentro en la pagina de Login de Swaglabs', async () => {
     await page.goto('https://www.saucedemo.com');
     await expect(page).toHaveTitle("Swag Labs");

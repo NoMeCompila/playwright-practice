@@ -12,6 +12,7 @@ export class Inventory {
     readonly labsTitle: Locator;
     readonly orderSelect: Locator;
     readonly cartButton: Locator;
+    readonly itemList: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -25,6 +26,7 @@ export class Inventory {
         this.labsTitle = page.getByRole('link', { name: 'Sauce Labs Onesie' });
         this.orderSelect = page.getByRole('combobox');
         this.cartButton = page.locator('[data-test="shopping-cart-link"]');
+        this.itemList = page.locator('.inventory_item');
     }
     
     async addBikeLightToCart() {
@@ -41,5 +43,9 @@ export class Inventory {
 
     async selectOrder(option: string) {
         await this.orderSelect.selectOption(option);
+    }
+
+    getItem(index: number): Locator {
+        return this.itemList.nth(index);
     }
 }
